@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Space Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Space Background Canvas -->
+    <canvas id="stars"></canvas>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-cloud-bolt"></i>
+            <span>DevOps<span class="highlight">Space</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 id="hero-title" class="glitch-text" data-text="Hello, I'm a DevOps Engineer">Hello, I'm a Cloud Engineer</h1>
+                <p id="hero-subtitle" class="subtitle">Building scalable, resilient, and secure architectures in the cloud.</p>
+                <div class="cta-buttons">
+                    <a href="#about" class="btn primary-btn">Explore My Universe</a>
+                    <a href="#skills" class="btn secondary-btn">View Skills</a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <div class="orbit-ring"></div>
+                <div class="orbit-ring reverse"></div>
+                <div class="profile-wrapper">
+                    <img id="profile-pic" src="" alt="Profile Picture">
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <h2 class="section-title">About <span class="highlight">Me</span></h2>
+            <div class="about-content">
+                <div class="about-text glass-card">
+                    <div id="about-paragraphs">
+                        <!-- Paragraphs will be injected here via JavaScript -->
+                    </div>
+                    <div id="about-stats" class="stats">
+                        <!-- Stats will be injected here via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="skills-section">
+            <h2 class="section-title">DevOps <span class="highlight">Arsenal</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card glass-card">
+                    <i class="fa-brands fa-docker skill-icon docker-color"></i>
+                    <h3>Containerization</h3>
+                    <p>Docker, Podman, Containerd. Building lightweight, secure, and portable microservices.</p>
+                </div>
+                <div class="skill-card glass-card">
+                    <i class="fa-solid fa-dharmachakra skill-icon k8s-color"></i>
+                    <h3>Kubernetes</h3>
+                    <p>Orchestrating containerized applications, scaling workloads, and managing cluster state.</p>
+                </div>
+                <div class="skill-card glass-card">
+                    <i class="fa-brands fa-aws skill-icon aws-color"></i>
+                    <h3>Cloud Native</h3>
+                    <p>AWS, Azure, GCP. Architecting highly available and fault-tolerant infrastructure.</p>
+                </div>
+                <div class="skill-card glass-card">
+                    <i class="fa-solid fa-code-branch skill-icon cicd-color"></i>
+                    <h3>CI / CD</h3>
+                    <p>Jenkins, GitHub Actions, GitLab CI. Automating the software delivery lifecycle securely.</p>
+                </div>
+                <div class="skill-card glass-card">
+                    <i class="fa-solid fa-network-wired skill-icon terraform-color"></i>
+                    <h3>IaC</h3>
+                    <p>Terraform, Ansible, CloudFormation. Managing servers and infrastructure through code.</p>
+                </div>
+                <div class="skill-card glass-card">
+                    <i class="fa-solid fa-chart-line skill-icon monitor-color"></i>
+                    <h3>Monitoring</h3>
+                    <p>Prometheus, Grafana, ELK Stack. Keeping an eye on system health and performance anomalies.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DevOpsSpace. Crafted with <i class="fa-solid fa-heart"></i> and Automation.</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
