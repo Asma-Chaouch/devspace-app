@@ -1,0 +1,7 @@
+services:
+  gitleaks-test:
+    image: ghcr.io/gitleaks/gitleaks:v8.30.1
+    volumes:
+      - ../:/repo:ro
+    command: git --redact /repo
+
