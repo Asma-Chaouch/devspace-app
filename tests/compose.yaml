@@ -5,3 +5,32 @@ services:
       - ../:/repo:ro
     command: git --redact /repo
 
+  sonar-scanner-test:
+    image: sonarsource/sonar-scanner-cli
+    volumes:
+      - ../:/usr/src
+    working_dir: /usr/src
+    networks:
+      - devspace-ci
+    environment:
+      - SONAR_HOST_URL=http://sonarqube:9000
+      - SONAR_TOKEN
+  trivy-test:
+    image: aquasec/trivy:0.77.0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - trivy_cache:/root/.cache/
+    entrypoint:
+      - trivy
+      - image
+      - --scanners
+      - vuln
+      - --severity
+      - HIGH,CRITICAL
+      - --exit-code
+      - "1"
+networks:
+  devspace-ci:
+    external: true
+volumes:
+  trivy_cache:
