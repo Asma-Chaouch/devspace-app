@@ -9,6 +9,7 @@ services:
     image: sonarsource/sonar-scanner-cli
     volumes:
       - ../:/usr/src
+      - sonar_cache:/opt/sonar-scanner/.sonar/cache
     working_dir: /usr/src
     network_mode: host
     environment:
@@ -34,3 +35,4 @@ networks:
     external: true
 volumes:
   trivy_cache:
+  sonar_cache:
