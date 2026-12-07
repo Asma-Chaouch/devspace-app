@@ -10,11 +10,11 @@ services:
     volumes:
       - ../:/usr/src
     working_dir: /usr/src
-    networks:
-      - devspace-ci
+    network_mode: host
     environment:
-      - SONAR_HOST_URL=http://sonarqube:9000
+      - SONAR_HOST_URL=http://127.0.0.1:9000
       - SONAR_TOKEN
+  
   trivy-test:
     image: aquasec/trivy:0.77.0
     volumes:
