@@ -192,7 +192,7 @@ pipeline {
                         printf '%s\\n' "$VAULT_PASSWORD" > "$VAULT_PASSWORD_FILE"
 
                         ansible-vault view \
-                            infrastructure/configuration/ansible/vars/vault.yaml \
+                            /opt/devspace/vault/vault.yaml \
                             --vault-password-file "$VAULT_PASSWORD_FILE" \
                             > /dev/null
 
@@ -233,7 +233,9 @@ pipeline {
                                 --private-key "$SSH_KEY" \
                                 --vault-password-file "$VAULT_PASSWORD_FILE" \
                                 --ssh-common-args="-o UserKnownHostsFile=/opt/devspace/ssh/known_hosts -o StrictHostKeyChecking=yes" \
+                                -e "deployment_vault_file=/opt/devspace/vault/vault.yaml" \
                                 -e "app_image_tag=${IMAGE_TAG}"
+                                
                         '''
                     }
                 }
