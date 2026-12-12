@@ -241,6 +241,23 @@ pipeline {
                 }
             }
         }
+        stage('CD: Smoke Test') {
+            steps {
+                sh '''
+                    set -eu
+
+                    ALB_DNS=$(ansible-inventory \
+                        -i /opt/devspace/inventory/inventory.ini \
+                        --host vm-web | python3 -c 'import json, sys; print(json.load(sys.stdin)["alb_dns_name"])')
+
+                    test -n "$ALB_DNS"
+
+                    echo "Running smoke tests through ALB: $ALB_DNS"
+
+                    bash tests/smoke_test.sh "http://${ALB_DNS}" "${APP_VERSION}"
+                '''
+            }
+        }
 
         
     }
