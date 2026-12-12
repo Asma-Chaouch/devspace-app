@@ -229,8 +229,8 @@ pipeline {
                             ansible-playbook deploy.yaml \
                                 -i /opt/devspace/inventory/inventory.ini \
                                 --limit vm-web \
-                                --user "$SSH_USER" \
-                                --private-key "$SSH_KEY" \
+                                -e "ansible_user=${SSH_USER}" \
+                                -e "ansible_ssh_private_key_file=${SSH_KEY}" \
                                 --vault-password-file "$VAULT_PASSWORD_FILE" \
                                 --ssh-common-args="-o UserKnownHostsFile=/opt/devspace/ssh/known_hosts -o StrictHostKeyChecking=yes" \
                                 -e "deployment_vault_file=/opt/devspace/vault/vault.yaml" \
