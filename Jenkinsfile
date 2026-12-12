@@ -141,6 +141,106 @@ pipeline {
                 }
             }
         }
+        stage('Validate Deployment Credentials') {
+            steps {
+                withCredentials([
+                    sshUserPrivateKey(
+                        credentialsId: 'devspace-deploy-ssh',
+                        keyFileVariable: 'SSH_KEY',
+                        usernameVariable: 'SSH_USER'
+                    )
+                ]) {
+                    sh '''
+                        test -s "$SSH_KEY"
+                        test -r /opt/devspace/ssh/known_hosts
+                        echo "Deployment credentials are ready"
+                    '''
+                }
+            }
+        }
+        stage('Checkout Infrastructure') {
+            steps {
+                dir('infrastructure') {
+                    git(
+                        url: 'https://github.com/Asma-Chaouch/devops-cicd-portfolio.git',
+                        branch: 'main',
+                        credentialsId: 'github-infra-read',
+                        poll: false,
+                        changelog: false
+                    )
+                }
+            }
+        }
+        stage('Validate Ansible Vault Access') {
+            steps {
+                withCredentials([
+                    string(
+                        credentialsId: 'ansible-vault-password',
+                        variable: 'VAULT_PASSWORD'
+                    )
+                ]) {
+                    sh '''
+                        set -eu
+                        set +x
+
+                        VAULT_PASSWORD_FILE=$(mktemp)
+
+                        trap 'rm -f -- "$VAULT_PASSWORD_FILE"' EXIT
+
+                        chmod 600 "$VAULT_PASSWORD_FILE"
+
+                        printf '%s\\n' "$VAULT_PASSWORD" > "$VAULT_PASSWORD_FILE"
+
+                        ansible-vault view \
+                            infrastructure/configuration/ansible/vars/vault.yaml \
+                            --vault-password-file "$VAULT_PASSWORD_FILE" \
+                            > /dev/null
+
+                        echo "Ansible Vault access validated"
+                    '''
+                }
+            }
+        }
+        stage('CD: Deploy Application') {
+            steps {
+                withCredentials([
+                    sshUserPrivateKey(
+                        credentialsId: 'devspace-deploy-ssh',
+                        keyFileVariable: 'SSH_KEY',
+                        usernameVariable: 'SSH_USER'
+                    ),
+                    string(
+                        credentialsId: 'ansible-vault-password',
+                        variable: 'VAULT_PASSWORD'
+                    )
+                ]) {
+                    dir('infrastructure/configuration/ansible') {
+                        sh '''
+                            set -eu
+                            set +x
+
+                            VAULT_PASSWORD_FILE=$(mktemp)
+                            trap 'rm -f -- "$VAULT_PASSWORD_FILE"' EXIT
+
+                            chmod 600 "$VAULT_PASSWORD_FILE"
+
+                            printf '%s\\n' "$VAULT_PASSWORD" > "$VAULT_PASSWORD_FILE"
+
+                            ansible-playbook deploy.yaml \
+                                -i /opt/devspace/inventory/inventory.ini \
+                                --limit vm-web \
+                                --user "$SSH_USER" \
+                                --private-key "$SSH_KEY" \
+                                --vault-password-file "$VAULT_PASSWORD_FILE" \
+                                --ssh-common-args="-o UserKnownHostsFile=/opt/devspace/ssh/known_hosts -o StrictHostKeyChecking=yes" \
+                                -e "app_image_tag=${IMAGE_TAG}"
+                        '''
+                    }
+                }
+            }
+        }
+
+        
     }
 
     post {
