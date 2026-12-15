@@ -1,3 +1,4 @@
+
 #!/bin/bash
 
 set -euo pipefail
@@ -9,15 +10,15 @@ function check_http_status() {
     local endpoint="$1"
     local expected_status="$2"
     local status
-    
-    status=$(curl -sS -o /dev/null -w "%{http_code}" "${BASE_URL}${endpoint}")
+
+    status=$(curl -sS --max-time 5 -o /dev/null -w "%{http_code}" "${BASE_URL}${endpoint}")
 
     if [[ "$status" == "$expected_status" ]]; then
         return 0
     else
         echo "FAIL: ${BASE_URL}${endpoint} - Expected $expected_status, got $status" >&2
         return 1
-    fi 
+    fi
 }
 
 function check_content_type() {
@@ -25,18 +26,17 @@ function check_content_type() {
     local expected_content="$2"
     local content_type
 
-    content_type=$(curl -sS -o /dev/null -w "%{content_type}\n" "${BASE_URL}""${endpoint}")
-    
+    content_type=$(curl -sS --max-time 5 -o /dev/null -w "%{content_type}\n" "${BASE_URL}${endpoint}")
+
     if [ "$content_type" = "$expected_content" ]; then
         return 0
     else
         echo "FAIL: ${BASE_URL}${endpoint} - Expected $expected_content, got $content_type" >&2
         return 1
     fi
-
 }
 
-homepage=$(curl -fsS "${BASE_URL}/")
+homepage=$(curl -fsS --max-time 5 "${BASE_URL}/")
 
 if grep -q "DevOps Space Portfolio" <<< "$homepage"; then
     echo "Homepage content: PASS"
