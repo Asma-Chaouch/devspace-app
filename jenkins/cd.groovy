@@ -28,6 +28,23 @@ stage('Checkout Infrastructure') {
     }
 }
 
+stage('Prepare Terraform Public Keys') {
+    withCredentials([
+        file(
+            credentialsId: 'terraform-public-keys',
+            variable: 'TF_PUBLIC_KEYS'
+        )
+    ]) {
+        dir('infrastructure/infrastructure/terraform') {
+            sh '''
+                set -eu
+                mkdir -p keys
+                tar -xzf "$TF_PUBLIC_KEYS" -C keys
+            '''
+        }
+    }
+}
+
 stage('Validate Ansible Vault Access') {
     withCredentials([
         string(
