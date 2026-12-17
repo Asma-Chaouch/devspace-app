@@ -111,8 +111,8 @@ stage('CD: Configure Blue Instance with Ansible') {
                 ansible-playbook site.yaml \
                     -i inventory.ini \
                     --limit "vm-${INACTIVE_INSTANCE}" \
-                    --user "$SSH_USER" \
-                    --private-key "$SSH_KEY" \
+                    -e "ansible_user=${SSH_USER}" \
+                    -e "ansible_ssh_private_key_file=${SSH_KEY}" \
                     --ssh-common-args="-o UserKnownHostsFile=$PWD/blue_known_hosts -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes"
             '''
         }
