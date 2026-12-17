@@ -21,6 +21,22 @@ def target = sh(
     returnStdout: true
 ).trim()
 
+stage('Prepare Terraform Public Keys') {
+    withCredentials([
+        file(
+            credentialsId: 'terraform-public-keys',
+            variable: 'TF_PUBLIC_KEYS'
+        )
+    ]) {
+        dir('infrastructure/infrastructure/terraform') {
+            sh '''
+                set -eu
+                mkdir -p keys
+                tar -xzf "$TF_PUBLIC_KEYS" -C keys
+            '''
+        }
+    }
+}
 
 stage('CD: Register Active Instance in Green Target Group') {
     tg.registerInstance(active, 'green')
