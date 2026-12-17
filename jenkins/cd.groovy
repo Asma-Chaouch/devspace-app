@@ -62,8 +62,11 @@ stage('Initialize Deployment Configuration') {
     dir('infrastructure/infrastructure/terraform') {
         sh '''
             set -eu
+            ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 
-            terraform init -input=false
+            terraform init -input=false -reconfigure \
+                -backend-config="bucket=bucket-devspace-lab-${ACCOUNT_ID}"
+
 
             bash ../../scripts/deployment/load_deployment_config.sh \
                 --detect > deployment.env
