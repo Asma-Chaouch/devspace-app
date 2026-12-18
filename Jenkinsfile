@@ -83,6 +83,7 @@ pipeline {
                     steps {
                         script {
                             load 'jenkins/blue_green_deployment.groovy'
+                            error('Simulated deployment failure')
                         }
                     }
 
