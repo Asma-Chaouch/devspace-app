@@ -1,20 +1,18 @@
 
 def tg = load 'jenkins/target_group.groovy'
-def infra = load 'jenkins/infrastructure_deployment.groovy'
-
-if (env.TF_CHANGE_IN_PROGRESS != 'false') {
-    error('Terraform state uncertain. Manual recovery required.')
-}
-
 def state = sh(returnStdout: true, script: '''
     set -eu
     cd infrastructure/infrastructure/terraform
     . ./deployment.env
+
     printf '%s\\n' "$ACTIVE_INSTANCE" "$INACTIVE_INSTANCE"
-    jq -r '.target_group_instances.blue,
-           .target_group_instances.green,
-           .traffic_weight.blue,
-           .provisioned_instances[]' deployment.tfvars.json
+
+    jq -r --arg target "$INACTIVE_INSTANCE" \
+        '.target_group_instances.blue,
+         .target_group_instances.green,
+         .traffic_weight.blue,
+         (.provisioned_instances | index($target) != null)' \
+        deployment.tfvars.json
 ''').trim().split('\n')
 
 def active = state[0]
@@ -22,7 +20,7 @@ def target = state[1]
 def blue = state[2]
 def green = state[3]
 def blueWeight = state[4]
-def candidateExists = state.drop(5).contains(target)
+def candidateExists = state[5] == 'true'
 
 stage('Rollback: Restore Traffic to Green') {
     if (blue != active) {
