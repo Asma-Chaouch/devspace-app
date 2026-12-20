@@ -1,6 +1,7 @@
 
 def tg = load 'jenkins/target_group.groovy'
 def infra = load 'jenkins/infrastructure_deployment.groovy'
+def monitor = load 'jenkins/monitoring.groovy'
 
 def active = sh(
     script: '''
@@ -29,4 +30,8 @@ stage('CD: Deregister Old Instance from Green Target Group') {
 
 stage('CD: Destroy Old Green EC2 Instance') {
     infra.destroyInstance(active)
+}
+
+stage('CD: Refresh Monitoring Targets After Cleanup') {
+    monitor.refreshTargets()
 }

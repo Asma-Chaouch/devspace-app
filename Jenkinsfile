@@ -91,6 +91,7 @@ pipeline {
                         failure {
                             script {
                                 load 'jenkins/rollback.groovy'
+                                echo 'Rollback completed successfully. Previous application version restored.'
                             }
                         }
 

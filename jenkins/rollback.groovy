@@ -1,6 +1,8 @@
 
 def tg = load 'jenkins/target_group.groovy'
 def infra = load 'jenkins/infrastructure_deployment.groovy'
+def monitor = load 'jenkins/monitoring.groovy'
+
 def state = sh(returnStdout: true, script: '''
     set -eu
     cd infrastructure/infrastructure/terraform
@@ -60,4 +62,8 @@ stage('Rollback: Cleanup') {
         tg.validateTargetGroup(target, 'blue', 'target-deregistered')
         infra.destroyInstance(target)
     }
+}
+
+stage('Rollback: Refresh Monitoring Targets') {
+    monitor.refreshTargets()
 }

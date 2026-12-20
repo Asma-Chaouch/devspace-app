@@ -2,6 +2,7 @@
 def app = load 'jenkins/application_deployment.groovy'
 def tg = load 'jenkins/target_group.groovy'
 def infra = load 'jenkins/infrastructure_deployment.groovy'
+def monitor = load 'jenkins/monitoring.groovy'
 
 def active = sh(
     script: '''
@@ -119,6 +120,9 @@ stage('CD: Configure Blue Instance with Ansible') {
     }
 }
 
+stage('CD: Refresh Monitoring Targets') {
+    monitor.refreshTargets()
+}
 
 stage('CD: Deploy Application') {
     app.deployApplication(
@@ -159,3 +163,5 @@ stage('CD: Monitor New Version During Rollback Window') {
 
     echo "Observation window completed successfully."
 }
+
+
