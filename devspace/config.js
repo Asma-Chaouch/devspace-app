@@ -5,7 +5,6 @@
 const PORTFOLIO_CONFIG = {
     // Basic Information
     name: "Asma Chaouch",
-    role: "DevOps Engineer",
     role: "Junior Cloud & DevOps Engineer",
     profileImage: "https://github.com/Asma-Chaouch.png",
     
