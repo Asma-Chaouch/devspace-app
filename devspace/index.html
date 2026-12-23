@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevOps Space Portfolio</title>
+    <meta name="description" content="Asma Chaouch — Junior Cloud &amp; DevOps Engineer. Portfolio projects in AWS, Kubernetes, automation, CI/CD and observability.">
+    <title>DevOps Space Portfolio | Asma Chaouch</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;family=Space+Grotesk:wght@400;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    
 </head>
 <body>
-    <!-- Space Background Canvas -->
-    <canvas id="stars"></canvas>
+    <canvas id="stars" aria-hidden="true"></canvas>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation">
         <div class="logo">
-            <i class="fa-solid fa-cloud-bolt"></i>
+            <i class="fa-solid fa-cloud-bolt" aria-hidden="true"></i>
             <span>DevOps<span class="highlight">Space</span></span>
         </div>
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
@@ -29,18 +29,20 @@
     <main>
         <section id="home" class="hero">
             <div class="hero-content">
-                <h1 id="hero-title" class="glitch-text" data-text="Hello, I'm a DevOps Engineer">Hello, I'm a Cloud Engineer</h1>
-                <p id="hero-subtitle" class="subtitle">Building scalable, resilient, and secure architectures in the cloud.</p>
+                <h1 id="hero-title" class="glitch-text" data-text="Hello, I'm Asma Chaouch">Hello, I'm Asma Chaouch</h1>
+                <p id="hero-role" class="hero-role">Junior Cloud &amp; DevOps Engineer</p>
+                <p id="hero-subtitle" class="subtitle">Building automated cloud infrastructure, reliable CI/CD pipelines, and containerized environments.</p>
                 <div class="cta-buttons">
-                    <a href="#about" class="btn primary-btn">Explore My Universe</a>
+                    <a href="#projects" class="btn primary-btn">View Projects</a>
                     <a href="#skills" class="btn secondary-btn">View Skills</a>
                 </div>
             </div>
+
             <div class="hero-image-container">
                 <div class="orbit-ring"></div>
                 <div class="orbit-ring reverse"></div>
                 <div class="profile-wrapper">
-                    <img id="profile-pic" src="" alt="Profile Picture">
+                    <img id="profile-pic" src="https://github.com/Asma-Chaouch.png" alt="Asma Chaouch">
                 </div>
             </div>
         </section>
@@ -49,55 +51,127 @@
             <h2 class="section-title">About <span class="highlight">Me</span></h2>
             <div class="about-content">
                 <div class="about-text glass-card">
-                    <div id="about-paragraphs">
-                        <!-- Paragraphs will be injected here via JavaScript -->
-                    </div>
-                    <div id="about-stats" class="stats">
-                        <!-- Stats will be injected here via JavaScript -->
-                    </div>
+                    <div id="about-paragraphs"></div>
+                    <div id="about-stats" class="stats"></div>
                 </div>
             </div>
         </section>
 
         <section id="skills" class="skills-section">
-            <h2 class="section-title">DevOps <span class="highlight">Arsenal</span></h2>
+            <h2 class="section-title">Technical <span class="highlight">Skills</span></h2>
             <div class="skills-grid">
                 <div class="skill-card glass-card">
-                    <i class="fa-brands fa-docker skill-icon docker-color"></i>
+                    <i class="fa-brands fa-aws skill-icon aws-color" aria-hidden="true"></i>
+                    <h3>AWS Cloud</h3>
+                    <p>EC2, VPC, ALB, S3, IAM, EKS and ECR. Cloud infrastructure, networking and container platforms.</p>
+                </div>
+
+                <div class="skill-card glass-card">
+                    <i class="fa-solid fa-network-wired skill-icon terraform-color" aria-hidden="true"></i>
+                    <h3>Infrastructure as Code</h3>
+                    <p>Terraform and Ansible. Automated cloud provisioning, remote state management and server configuration.</p>
+                </div>
+
+                <div class="skill-card glass-card">
+                    <i class="fa-brands fa-docker skill-icon docker-color" aria-hidden="true"></i>
                     <h3>Containerization</h3>
-                    <p>Docker, Podman, Containerd. Building lightweight, secure, and portable microservices.</p>
+                    <p>Docker, Docker Compose, Nginx, GHCR and ECR. Container image building, registries and deployment.</p>
                 </div>
+
                 <div class="skill-card glass-card">
-                    <i class="fa-solid fa-dharmachakra skill-icon k8s-color"></i>
+                    <i class="fa-solid fa-dharmachakra skill-icon k8s-color" aria-hidden="true"></i>
                     <h3>Kubernetes</h3>
-                    <p>Orchestrating containerized applications, scaling workloads, and managing cluster state.</p>
+                    <p>Amazon EKS, kubectl, Pods, Deployments, Services, RBAC, admission webhooks and KWOK-based workload simulation.</p>
                 </div>
+
                 <div class="skill-card glass-card">
-                    <i class="fa-brands fa-aws skill-icon aws-color"></i>
-                    <h3>Cloud Native</h3>
-                    <p>AWS, Azure, GCP. Architecting highly available and fault-tolerant infrastructure.</p>
+                    <i class="fa-solid fa-code-branch skill-icon cicd-color" aria-hidden="true"></i>
+                    <h3>CI/CD</h3>
+                    <p>Jenkins, JCasC, Job DSL, Git and GitHub. Automated testing, image publication, Blue/Green deployment and rollback.</p>
                 </div>
+
                 <div class="skill-card glass-card">
-                    <i class="fa-solid fa-code-branch skill-icon cicd-color"></i>
-                    <h3>CI / CD</h3>
-                    <p>Jenkins, GitHub Actions, GitLab CI. Automating the software delivery lifecycle securely.</p>
+                    <i class="fa-solid fa-shield-halved skill-icon k8s-color" aria-hidden="true"></i>
+                    <h3>DevSecOps</h3>
+                    <p>Gitleaks, Trivy, SonarQube, Ansible Vault and IAM. Security scanning, quality gates and secrets management.</p>
                 </div>
+
                 <div class="skill-card glass-card">
-                    <i class="fa-solid fa-network-wired skill-icon terraform-color"></i>
-                    <h3>IaC</h3>
-                    <p>Terraform, Ansible, CloudFormation. Managing servers and infrastructure through code.</p>
+                    <i class="fa-solid fa-chart-line skill-icon monitor-color" aria-hidden="true"></i>
+                    <h3>Monitoring &amp; Observability</h3>
+                    <p>Prometheus, Grafana, Node Exporter and cAdvisor. Infrastructure and container metrics with dynamic monitoring targets.</p>
                 </div>
+
                 <div class="skill-card glass-card">
-                    <i class="fa-solid fa-chart-line skill-icon monitor-color"></i>
-                    <h3>Monitoring</h3>
-                    <p>Prometheus, Grafana, ELK Stack. Keeping an eye on system health and performance anomalies.</p>
+                    <i class="fa-solid fa-terminal skill-icon cicd-color" aria-hidden="true"></i>
+                    <h3>Linux &amp; Automation</h3>
+                    <p>Ubuntu, Bash, SSH, AWS CLI, kubectl, jq and YAML. Scripting, configuration and operational troubleshooting.</p>
                 </div>
+
+                <div class="skill-card glass-card">
+                    <i class="fa-brands fa-python skill-icon terraform-color" aria-hidden="true"></i>
+                    <h3>Python &amp; Machine Learning</h3>
+                    <p>Python, Flask, pandas, NumPy, Jupyter, K-means and Random Forest. Intelligent resource allocation experiments and metrics analysis.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="skills-section">
+            <h2 class="section-title">Featured <span class="highlight">Projects</span></h2>
+
+            <div class="projects-grid">
+                <article class="skill-card glass-card project-card">
+                    <i class="fa-solid fa-cloud-bolt skill-icon aws-color" aria-hidden="true"></i>
+                    <h3>DevSpace — AWS CI/CD Platform</h3>
+                    <p>End-to-end cloud infrastructure and application delivery automation in a resource-constrained AWS lab.</p>
+                    <ul class="project-features">
+                        <li>Terraform-provisioned EC2, VPC, ALB and S3 backend</li>
+                        <li>Ansible configuration and self-hosted Jenkins</li>
+                        <li>Container image security scanning and automated tests</li>
+                        <li>Blue/Green deployment, rollback and dynamic monitoring</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://github.com/Asma-Chaouch/devops-cicd-portfolio" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> Infrastructure
+                        </a>
+                        <a href="https://github.com/Asma-Chaouch/devspace-app" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> Application
+                        </a>
+                    </div>
+                </article>
+
+                <article class="skill-card glass-card project-card">
+                    <i class="fa-solid fa-dharmachakra skill-icon k8s-color" aria-hidden="true"></i>
+                    <h3>GuidanceLayer — Intelligent Kubernetes Scheduling</h3>
+                    <p>Reproducibility project evaluating resource-aware and learning-based container placement strategies on Kubernetes.</p>
+                    <ul class="project-features">
+                        <li>AWS EKS infrastructure provisioned with Terraform</li>
+                        <li>KWOK simulation of Kubernetes nodes and workloads</li>
+                        <li>Python admission webhooks and scheduling workflows</li>
+                        <li>ReCaP and RefINe strategies, K-means, Random Forest and experimental analysis</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://github.com/Asma-Chaouch/GuidanceLayer_Reproducibility" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> Project repository
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="about-section">
+            <h2 class="section-title">Get in <span class="highlight">Touch</span></h2>
+            <div class="about-text glass-card contact-card">
+                <p>Explore my projects and connect with me on GitHub.</p>
+                <a href="https://github.com/Asma-Chaouch" class="btn secondary-btn" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Profile
+                </a>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 DevOpsSpace. Crafted with <i class="fa-solid fa-heart"></i> and Automation.</p>
+        <p>&copy; 2026 Asma Chaouch — Cloud &amp; DevOps Portfolio.</p>
     </footer>
 
     <script src="config.js"></script>

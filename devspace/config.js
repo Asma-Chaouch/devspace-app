@@ -4,9 +4,10 @@
 
 const PORTFOLIO_CONFIG = {
     // Basic Information
-    name: "John Doe",
+    name: "Asma Chaouch",
     role: "DevOps Engineer",
-    profileImage: "https://via.placeholder.com/250/0d162d/00e5ff?text=Profile+Photo", // Local path like "profile.jpg" or a URL
+    role: "Junior Cloud & DevOps Engineer",
+    profileImage: "https://github.com/Asma-Chaouch.png",
     
     // Hero Section
     heroSubtitle: "Building scalable, resilient, and secure architectures in the cloud.",
