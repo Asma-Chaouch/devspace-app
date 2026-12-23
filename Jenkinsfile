@@ -9,7 +9,7 @@ pipeline {
         IMAGE_TAG = "${BUILD_NUMBER}"
         TEST_CONTAINER = "devspace-test-${BUILD_NUMBER}"
         BASE_URL = "http://${TEST_CONTAINER}:80"
-        APP_VERSION = "1.0.0"
+        APP_VERSION = "1.0.1"
         GHCR_IMAGE = "ghcr.io/asma-chaouch/${IMAGE_NAME}"
     }
 

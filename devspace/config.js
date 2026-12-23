@@ -10,12 +10,15 @@ const PORTFOLIO_CONFIG = {
     
     // Hero Section
     heroSubtitle: "Building scalable, resilient, and secure architectures in the cloud.",
+
+
     
     // About Me Section
     // You can add multiple paragraphs here
     aboutMeParagraphs: [
-        "I am a passionate <strong>DevOps Engineer</strong> with a deep love for automation, cloud infrastructure, and continuous integration/continuous deployment. Just like exploring the vastness of space, I enjoy navigating complex systems and bringing order to chaotic environments.",
-        "My mission is to bridge the gap between development and operations, ensuring smooth sailing for code from the developer's machine all the way to the production universe. I specialize in Docker, Kubernetes, AWS, and modern CI/CD pipelines."
+        "I am a <strong>Junior Cloud & DevOps Engineer</strong> passionate about cloud computing, automation, and continuous software delivery.",
+
+        "I have hands-on experience with AWS, Terraform, Ansible, Docker, Kubernetes, and CI/CD pipelines. I enjoy learning new technologies and building reliable, secure, and automated infrastructure."
     ],
     
     // Stats in About Section
